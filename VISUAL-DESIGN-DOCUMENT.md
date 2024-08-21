@@ -23,6 +23,7 @@ As day turns into night, Eilinia enters the Land Between Time and Space.
 It begins at the feet of a mountain.  Chrono's broken and failed inventions start to clutter the ground, and Eilinia starts to scale this mountain.
 
 The mountain is painted with Chrono's constructs.  It is a patchwork of stone and gold, whose background is the twilight, silver, and gold of the night and its stars.  It's a juxtaposition between the heavenly and the artificial.  
+
 ![ve](https://github.com/user-attachments/assets/e73cf23a-5836-48ac-8b37-965d6f70a6a1)
 
 ### CHRONO'S REALM
@@ -33,6 +34,8 @@ Chrono's Realm exists in a place beyond time and space.  The architecture that f
 ![tbath](https://github.com/user-attachments/assets/fae4e7ec-68a8-4a3f-bbe9-5a0038f6a2a0)
 
 # PRELIMINARY LEVEL BLOCKOUT
+The passage of time in Banana will be represented by the background sky, in addition to the player's progress.  It will interpolate from bright and blue, to dark blue, to white.  
+
 ![bananablockout](https://github.com/user-attachments/assets/45c82a93-0e7b-4e34-b096-39e04f5be2ed)
 
 
