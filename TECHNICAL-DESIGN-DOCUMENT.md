@@ -51,19 +51,55 @@ This document specifies the technical elements for "Banana".  It describes the s
 ## OBSTACLES
 ### TIME BLOCK
 A TIME BLOCK is a SYNCHRONOUS OBJECT that when touched is destroyed after N seconds.
-* OBSTTB-001  Time Blocks are Synchronous Objects.
-* OBSTTB-002  Time Blocks have three object states:
+* OBSTTB-001  Time Blocks shall be Synchronous Objects.
+* OBSTTB-002  Time Blocks shall have three object states:
   * Idle - The state when a Time Block is not yet activated.
   * Activated - The state when a Time Block has been touched.
   * Expired - The state after the post activation duration has been completed.
-* OBSTTB-003  Time Blocks have an integer value DURATION, defined as the number of seconds post activation until the Time Block has expired.
+* OBSTTB-003  Time Blocks shall have an integer value DURATION, defined as the number of seconds post activation until the Time Block has expired.
 * OBSTTB-004  When a Time Block is being rewound, it shall also take up the state it was in previously.
   * EXAMPLE:  A Time Block was Activated and Expired after 3 seconds.  
     * Eilinia rewinds time for 2 seconds.  The Time Block shall now be in its Activation State and expire after 2 seconds.
     * Eilinia rewinds time for 4 seconds.  The Time Block shall now be in its Idle State.
 ### GEAR BLOCK
 A GEAR BLOCK is a SYNCHRONOUS OBJECT that travels along a rail.
-* OBSTGB-001 Gear Blocks are Synchronous Objects.
+* OBSTGB-001 Gear Blocks shall be Synchronous Objects.
 * OBSTGB-002 Time Blocks shall travel along it's respective rail at a linear speed.
 * OBSTGB-003 Time Blocks shall have a float value SPEED, defined as the speed the Time Block travels.
+### PLATFORM SPITTER
+A PLATFORM SPITTER is a SYNCHRONOUS OBJECT that spits out platforms that are also SYNCHRONOUS OBJECTS.
+* OBSTPS-001 Platform Spitters shall be Synchronous Objects.
+* OBSTPS-002 Platform Spitters shall come in two forms:
+  *  A form that shall launch Platforms that travel along the X-axis every TBD seconds.
+  *  A form that shall launch Platforms once, when activated by Eilinia.
+* OBSTPS-003 Platforms launched by Platform Spitters are SYNCHRONOUS OBJECTS.
+* OBSTPS-004 Platforms launched by Platform Spitters move along the X-axis, unaffected by gravity, until they collide with a solid platform like a wall.
+* OBSTPS-005 When Platforms launched by a Platform Spitter collides with a wall, it shall be destroyed and cannot be rewound.
+![banana-platformspitter](https://github.com/user-attachments/assets/9e292f13-ffdf-488d-b47f-7daf56bec371)
+### BLOCK DROPPER
+A BLOCK DROPPER is a SYNCHRONOUS OBJECT that drops off blocks that are also SYNCHRONOUS OBJECTS.
+* OBSTBD-001 Block Droppers shall be Synchronous Objects.
+* OBSTBD-002 Block Droppers shall come in two forms:
+  *  A form that shall drop Blocks that travel along the Z-axis every TBD seconds.
+  *  A form that shall drop Blocks once, when activated by Eilinia.
+* OBSTBD-003 Blocks dropped by Block Droppers are SYNCHRONOUS OBJECTS.
+* OBSTBD-004 Blocks dropped by Block Droppers move along the Z-axis, affected by gravity, until they collide with a solid platform like the ground.
+* OBSTBD-005 When Blocks dropped by Block Droppers collides with the floor, it shall be destroyed and cannot be rewound.
+![banana-blockdropper](https://github.com/user-attachments/assets/47662359-722d-4e52-9e22-7358341ed9fa)
+### YO-YO LAUNCHER
+A YOYO LAUNCHER is a SYNCHRONOUS OBJECT that launches a platform that is tethered to the YOYO LAUNCHER.  This platform shall be referred to as a YOYO for the rest of this document.  The YOYO accelerates along the X-axis until reaching a terminal velocity before returning to the YOYO LAUNCHER.
+* OBSTYL-001 Yo-Yo Launchers shall be Synchronous Objects.  
+* OBSTYL-002 Yo-Yo Launchers shall automatically charge to maximum power, and when rewound by Eilinia, lower its power level.
+* OBSTYL-003 When interacted with by Eilinia, Yo-Yo Launchers shall launch a Yo-Yo at a rate of TBD times the power level of the Yo-Yo Launcher at the moment of interaction.
+* OBSTYL-004 Yo-Yos shall be Synchronous Objects.
+* OBSTYL-005 Yo-Yos shall accelerate along the X-axis, until reaching a terminal velocity (proportional to the Yo-Yo Launcher's power at launch).  It then shall return back to the Yo-Yo Launcher.
+* OBSTYL-006 Yo-Yo Launchers shall have the following states:
+  *  IDLE - The Yo-Yo Launcher is at full power, with the Yo-Yo ready to launch.
+  *  REWINDING - The Yo-Yo Launcher is being rewound, and power is decreasing.
+  *  RECEVING - The Yo-Yo Launcher has been launched, and power is at zero, not increasing.
+  *  CHARGING - The Yo-Yo launcher power is increased, with the Yo-Yo ready to launch.
+* OBSTYL-007 Yo-Yo Launchers shall increase its power in the CHARGING state at a rate of TBD per second.
+* OBSTYL-008 Yo-Yo Launchers shall have a maximum power of TBD.
+![banana-yoyolauncher](https://github.com/user-attachments/assets/df8669a4-abbf-4594-8afb-2e31405b6b49)
+
    
