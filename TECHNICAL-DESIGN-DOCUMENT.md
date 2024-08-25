@@ -9,6 +9,8 @@ This document specifies the technical elements for "Banana".  It describes the s
   * The first cycle, which acts as a tutorial.
   * The second cycle, which shows that Chronos has attempted to future proof Eilinia's journey.
   * The third (final) cycle, which shows that Chronos has taken extreme measures to prevent Eilinia's arrival.
+* SYSTEM-004   The player shall be able to change the volume of the audio channels.
+* SYSTEM-005   The player shall be able to pause the game.
 
 ## PLAYER
 * PLAYER-001    Player shall be able to move Eilinia horizontally using the A and D keys.
@@ -38,6 +40,11 @@ This document specifies the technical elements for "Banana".  It describes the s
   * When on top of a ledge, the player can press the S key to drop down.
   * Eilinia shall  fall freely until she reaches the next platform.
     * If the next platform is a ledge and the player is still holding the S key, Eilinia shall fall freely through that ledge as well.
+
+## INTERACTION
+* INTERACT-001 Objects shall have an interface if they can be interacted with.  Objects that can be interacted with shall be referred to as INTERACTABLE for the rest of this document.
+* INTERACT-002 If Eilinia is within TBD units of an Interactable Object, a question mark will appear above Eilinia, signifying that the item can be interacted with.
+* INTERACT-003 When the PLAYER interacts with an object, and Eilinia is within TBD units of an Interactable Object, the Interactable Object shall call its Interaction function.
 
 ## TIME
 * TIME-001    Objects shall have a boolean value to distinguish whether they can or cannot have their time manipulated.  Objects that can have their time manipulated shall be referred to as SYNCHRONOUS OBJECTS for the rest of this document.
@@ -71,7 +78,7 @@ A PLATFORM SPITTER is a SYNCHRONOUS OBJECT that spits out platforms that are als
 * OBSTPS-001 Platform Spitters shall be Synchronous Objects.
 * OBSTPS-002 Platform Spitters shall come in two forms:
   *  A form that shall launch Platforms that travel along the X-axis every TBD seconds.
-  *  A form that shall launch Platforms once, when activated by Eilinia.
+  *  A form that is INTERACTABLE and shall launch Platforms once, when activated by Eilinia.
 * OBSTPS-003 Platforms launched by Platform Spitters are SYNCHRONOUS OBJECTS.
 * OBSTPS-004 Platforms launched by Platform Spitters move along the X-axis, unaffected by gravity, until they collide with a solid platform like a wall.
 * OBSTPS-005 When Platforms launched by a Platform Spitter collides with a wall, it shall be destroyed and cannot be rewound.
@@ -81,14 +88,14 @@ A BLOCK DROPPER is a SYNCHRONOUS OBJECT that drops off blocks that are also SYNC
 * OBSTBD-001 Block Droppers shall be Synchronous Objects.
 * OBSTBD-002 Block Droppers shall come in two forms:
   *  A form that shall drop Blocks that travel along the Z-axis every TBD seconds.
-  *  A form that shall drop Blocks once, when activated by Eilinia.
+  *  A form that is INTERACTABLE and shall drop Blocks once, when activated by Eilinia.
 * OBSTBD-003 Blocks dropped by Block Droppers are SYNCHRONOUS OBJECTS.
 * OBSTBD-004 Blocks dropped by Block Droppers move along the Z-axis, affected by gravity, until they collide with a solid platform like the ground.
 * OBSTBD-005 When Blocks dropped by Block Droppers collides with the floor, it shall be destroyed and cannot be rewound.
 ![banana-blockdropper](https://github.com/user-attachments/assets/47662359-722d-4e52-9e22-7358341ed9fa)
 ### YO-YO LAUNCHER
 A YOYO LAUNCHER is a SYNCHRONOUS OBJECT that launches a platform that is tethered to the YOYO LAUNCHER.  This platform shall be referred to as a YOYO for the rest of this document.  The YOYO accelerates along the X-axis until reaching a terminal velocity before returning to the YOYO LAUNCHER.
-* OBSTYL-001 Yo-Yo Launchers shall be Synchronous Objects.  
+* OBSTYL-001 Yo-Yo Launchers shall be Synchronous Objects and Interactable.  
 * OBSTYL-002 Yo-Yo Launchers shall automatically charge to maximum power, and when rewound by Eilinia, lower its power level.
 * OBSTYL-003 When interacted with by Eilinia, Yo-Yo Launchers shall launch a Yo-Yo at a rate of TBD times the power level of the Yo-Yo Launcher at the moment of interaction.
 * OBSTYL-004 Yo-Yos shall be Synchronous Objects.
@@ -100,6 +107,7 @@ A YOYO LAUNCHER is a SYNCHRONOUS OBJECT that launches a platform that is tethere
   *  CHARGING - The Yo-Yo launcher power is increased, with the Yo-Yo ready to launch.
 * OBSTYL-007 Yo-Yo Launchers shall increase its power in the CHARGING state at a rate of TBD per second.
 * OBSTYL-008 Yo-Yo Launchers shall have a maximum power of TBD.
+
 ![banana-yoyolauncher](https://github.com/user-attachments/assets/df8669a4-abbf-4594-8afb-2e31405b6b49)
 
    
