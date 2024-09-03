@@ -26,6 +26,7 @@ This document specifies the technical elements for "Banana".  It describes the s
 * PLAYER-009    Interacting with an hour glass shall restore TBD Time Energy for the player.
 * PLAYER-010    Player shall see their Time Energy available.
 * PLAYER-011    If the Player were to fail the level, they shall reset to the last available checkpoint.
+* PLAYER-012    The player's viewport shall move to follow Eilinia's movement throughout the map.
 
 ## PLATFORMING
 * PLATFORM-001  Eilinia shall collide with solid platforms adjacent to her.
